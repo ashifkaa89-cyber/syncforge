@@ -1,0 +1,14 @@
+{
+  "clients": 50,
+  "seconds": 60,
+  "editsPerSec": 5,
+  "sent": 14908,
+  "samples": 14908,
+  "p50": 3,
+  "p95": 7,
+  "p99": 24,
+  "max": 129,
+  "agreed": true,
+  "serverMatches": true,
+  "serverBytes": 14913
+}

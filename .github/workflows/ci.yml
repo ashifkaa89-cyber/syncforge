@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install language toolchains and bubblewrap
+        run: sudo apt-get update && sudo apt-get install -y bubblewrap python3 g++ golang-go openjdk-21-jdk zip
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test:coverage
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Browser acceptance
+        env:
+          PORT: 8080
+          HOST: 127.0.0.1
+          DATA_DIR: /tmp/syncforge-ci
+          PLAYWRIGHT_BASE_URL: http://127.0.0.1:8080
+        run: |
+          npm start &
+          for i in $(seq 1 40); do curl -sf http://127.0.0.1:8080/health && break; sleep 1; done
+          curl -sf http://127.0.0.1:8080/health
+          npm run test:a11y

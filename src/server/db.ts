@@ -186,7 +186,7 @@ CREATE TABLE IF NOT EXISTS run_events (
 );
 `
 
-export type AppDb = DatabaseSync
+export type AppDb = InstanceType<typeof DatabaseSync>
 
 export function openDatabase(file: string): AppDb {
   fs.mkdirSync(path.dirname(file), { recursive: true })
