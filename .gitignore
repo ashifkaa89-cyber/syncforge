@@ -1,0 +1,12 @@
+node_modules/
+dist/
+data/
+coverage/
+*.log
+.vite/
+test-results/
+playwright-report/
+blob-report/
+.DS_Store
+*.tsbuildinfo
+.gocache/
